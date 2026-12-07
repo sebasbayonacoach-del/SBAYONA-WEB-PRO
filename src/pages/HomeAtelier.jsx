@@ -100,6 +100,21 @@ export default function HomeAtelier() {
       </section>
 
 
+
+      <nav className="bw-index" aria-label="Explorar las tres experiencias principales">
+        <div className="bw-index__inner">
+          <Link to="/programs" className="bw-index__item" onClick={() => trackEvent('studio_home_bw_index', { destination: 'programs' })}>
+            <span>01 / ENTRENA</span><strong>Entrenamiento online <ArrowUpRight size={22} aria-hidden="true" /></strong>
+          </Link>
+          <Link to="/parkour-academy" className="bw-index__item" onClick={() => trackEvent('studio_home_bw_index', { destination: 'parkour' })}>
+            <span>02 / EXPLORA</span><strong>Parkour Lab <ArrowUpRight size={22} aria-hidden="true" /></strong>
+          </Link>
+          <Link to="/app" className="bw-index__item" onClick={() => trackEvent('studio_home_bw_index', { destination: 'app' })}>
+            <span>03 / PROGRESA</span><strong>BAYONA+ <ArrowUpRight size={22} aria-hidden="true" /></strong>
+          </Link>
+        </div>
+      </nav>
+
       <section className="bayona-markets" id="ediciones" aria-labelledby="bayona-markets-title">
         <div className="atelier-frame">
           <div className="bayona-markets__intro">
