@@ -115,7 +115,7 @@ test('WEB 6 monocroma: tres experiencias accesibles y tipografía de alto contra
     heading: getComputedStyle(document.querySelector('.atelier-hero h1')).color,
   }))
   expect(theme.page).toBe('rgb(3, 3, 3)')
-  expect(theme.hero).toBe('rgb(2, 2, 2)')
+  expect(theme.hero).toBe('rgb(3, 3, 3)')
   expect(theme.card).toBe('rgb(255, 255, 255)')
   expect(theme.heading).toBe('rgb(255, 255, 255)')
 })
@@ -130,4 +130,29 @@ test('WEB 6 conserva los medios originales, ebook, archivo y ausencia de desbord
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)
     expect(overflow, 'desbordamiento a ' + width + ' px').toBeLessThanOrEqual(1)
   }
+})
+
+test('WEB 7 mantiene la misma composición de escritorio en móvil y ofrece 3D real', async ({ page }) => {
+  for (const width of [320, 360, 390, 768, 1280]) {
+    await page.setViewportSize({ width, height: 900 })
+    await page.goto('/')
+    const grid = await page.locator('.web7-hero__stage').evaluate((node) => {
+      const copy = node.querySelector('.web7-hero__copy').getBoundingClientRect()
+      const visual = node.querySelector('.web7-hero__visual').getBoundingClientRect()
+      return { x1: copy.x, x2: copy.right, y1: copy.y, x3: visual.x, y3: visual.y, width: visual.width }
+    })
+    expect(grid.x2, 'titular a la izquierda del objeto 3D a ' + width).toBeLessThanOrEqual(grid.x3 + 1)
+    expect(Math.abs(grid.y1 - grid.y3), 'la misma fila a ' + width).toBeLessThanOrEqual(2)
+    expect(grid.width, 'panel 3D visible a ' + width).toBeGreaterThan(110)
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)
+    expect(overflow, 'sin desbordamiento a ' + width).toBeLessThanOrEqual(1)
+  }
+  const modes = page.getByRole('group', { name: 'Elegir experiencia tridimensional' })
+  await expect(modes.getByRole('button')).toHaveCount(3)
+  await modes.getByRole('button', { name: /IMPULSO/ }).click()
+  await expect(modes.getByRole('button', { name: /IMPULSO/ })).toHaveAttribute('aria-pressed', 'true')
+  await modes.getByRole('button', { name: /FLUJO/ }).click()
+  await expect(page.locator('.web7-hero__viewer-footer')).toContainText('LIBERTAD')
+  const capability = await page.evaluate(() => Boolean(document.createElement('canvas').getContext('webgl')))
+  if (capability) await expect(page.locator('.web7-hero__scene canvas')).toBeVisible()
 })

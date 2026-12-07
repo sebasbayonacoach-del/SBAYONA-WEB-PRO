@@ -1,10 +1,11 @@
-name: BAYONA WEB 6.0 · edición monocromática
+name: BAYONA WEB 7.0 · 3D desktop/mobile parity
 
 on:
   push:
     branches:
       - feature/web5-flagship-home-navigation-20261119
       - feature/web6-monochrome-editorial-20261207
+      - feature/web7-desktop-mobile-3d-20261207
   pull_request:
     branches:
       - feature/coachos-academy-library-20261106
@@ -30,7 +31,7 @@ jobs:
       - name: Instalar con versiones bloqueadas
         run: npm ci --no-audit --no-fund
       - name: Lint de componentes editados
-        run: npx eslint src/components/Layout.jsx src/pages/HomeAtelier.jsx e2e/bayona-web5-home-20261119.spec.js
+        run: npx eslint src/components/Layout.jsx src/pages/HomeAtelier.jsx src/components/home/HeroV7.jsx src/components/home/HeroV7Scene.jsx e2e/bayona-web5-home-20261119.spec.js
       - name: Build público y auditorías
         run: npm run build
       - name: Preparar navegador de pruebas
