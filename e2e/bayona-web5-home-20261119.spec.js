@@ -117,7 +117,7 @@ test('WEB 6 monocroma: tres experiencias accesibles y tipografía de alto contra
   expect(theme.page).toBe('rgb(3, 3, 3)')
   expect(theme.hero).toBe('rgb(2, 2, 2)')
   expect(theme.card).toBe('rgb(255, 255, 255)')
-  expect(theme.heading).toBe('rgb(247, 243, 235)')
+  expect(theme.heading).toBe('rgb(255, 255, 255)')
 })
 
 test('WEB 6 conserva los medios originales, ebook, archivo y ausencia de desbordamiento en móvil', async ({ page }) => {
