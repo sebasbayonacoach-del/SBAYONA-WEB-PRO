@@ -775,3 +775,15 @@ body.bayona-luxury-active .translate-offer-action .translate-offer-code {
     transition:none !important; animation:none !important;
   }
 }
+
+/* White-on-black is exact white (not tinted ivory) in the primary signature. */
+.bayona-atelier .atelier-hero h1 { color:#ffffff !important; }
+@media (min-width:761px) and (max-width:1050px) {
+  .bayona-atelier .atelier-hero h1 { font-size:clamp(3.9rem,8.5vw,6.1rem) !important; }
+}
+@media (max-width:760px) {
+  .bayona-atelier .atelier-hero h1 { font-size:clamp(2.8rem,11.65vw,5.1rem) !important; }
+}
+@media (max-width:370px) {
+  .bayona-atelier .atelier-hero h1 { font-size:clamp(2.75rem,11.2vw,4rem) !important; }
+}
