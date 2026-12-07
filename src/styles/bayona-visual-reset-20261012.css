@@ -3512,3 +3512,156 @@ html body .ds-frame[data-experience-scope='brand'] .services-page .services-cata
     min-height: 280px;
   }
 }
+
+
+/* ==========================================================================
+   BAYONA 6 · MONOCHROME EDITION / 2026-12-07
+   Recupera el contraste gráfico de la era BAYONA Prime sin reactivar el
+   naranja. Paleta exclusiva de negro, blanco y escala neutral de grises.
+   Este bloque se mantiene en la hoja global propietaria del final de cascada.
+   ========================================================================== */
+:root {
+  --black: #050505;
+  --black-2: #0c0c0c;
+  --black-3: #151515;
+  --white: #ffffff;
+  --muted: #bebebe;
+  --gray-dim: #858585;
+  --orange: #ffffff;
+  --orange-fire: #eeeeee;
+  --orange-deep: #bcbcbc;
+  --orange-on-dark: #ffffff;
+  --orange-on-light: #111111;
+  --gold: #ffffff;
+  --gold-bright: #f0f0f0;
+  --luxury-black: #050505;
+  --luxury-ink: #080808;
+  --luxury-muted: #bcbcbc;
+  --bv-bg: #050505;
+  --bv-bg-2: #101010;
+  --bv-paper: #ffffff;
+  --bv-paper-2: #e9e9e9;
+  --bv-card: #ffffff;
+  --bv-ink: #080808;
+  --bv-cream: #ffffff;
+  --bv-muted-dark: rgba(255,255,255,.70);
+  --bv-muted-light: #525252;
+  --bv-orange: #ffffff;
+  --bv-orange-dark: #141414;
+  --bv-line-dark: rgba(255,255,255,.24);
+  --bv-line-light: rgba(0,0,0,.19);
+}
+html,
+html body {
+  background: #050505;
+}
+html body .ds-frame[data-experience-scope='brand'] {
+  background: #050505;
+  color: #ffffff;
+}
+html body .navbar {
+  background: rgba(0,0,0,.94) !important;
+  border-bottom: 1px solid rgba(255,255,255,.24) !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+}
+html body .navbar .brand,
+html body .navbar .brand > span {
+  color: #ffffff !important;
+}
+html body .desktop-nav.gym-primary-nav a,
+html body .mobile-nav a {
+  color: #d3d3d3;
+}
+html body .desktop-nav.gym-primary-nav a:is(:hover,.active,[aria-current='page']),
+html body .mobile-nav a:is(:hover,.active) {
+  color: #ffffff !important;
+}
+html body .desktop-nav.gym-primary-nav a.active::after,
+html body .desktop-nav.gym-primary-nav a[aria-current='page']::after {
+  background: #ffffff !important;
+  height: 1px;
+}
+html body .nav-app-entry,
+html body .site-theme-toggle,
+html body .menu-button,
+html body .nav-cart-button {
+  background: #101010 !important;
+  border-color: rgba(255,255,255,.34) !important;
+  color: #ffffff !important;
+}
+html body .nav-cta.gym-nav-cta,
+html body .navbar .gym-nav-cta {
+  background: #ffffff !important;
+  color: #050505 !important;
+  border: 1px solid #ffffff !important;
+}
+html body .mobile-nav {
+  background: #050505 !important;
+  border-color: #444444 !important;
+}
+html body .ds-frame[data-experience-scope='brand'] :is(a,button,input,textarea,select,summary):focus-visible {
+  outline-color: #ffffff !important;
+  outline-offset: 3px;
+}
+/* Real media and user-provided footage are presented in monochrome; their
+   natural proportions, video controls and audio behavior remain untouched. */
+html body .ds-frame[data-experience-scope='brand'] :is(img,video,canvas) {
+  filter: grayscale(1) !important;
+}
+html body .ds-frame[data-experience-scope='brand'] :is(
+  .scene-bg__image,.scene-bg__media,.hero-background,.page-hero-photo,
+  .about-founder__photo,.about-story-scene__image,.shop-hero__image,
+  .academy-hero__image,.community-hero__image
+) {
+  filter: grayscale(1) !important;
+}
+/* Primary page surfaces retain dark/light chapter contrast without introducing
+   beige, orange or gold back into the formerly warm reset palette. */
+html body .ds-frame[data-experience-scope='brand'] :is(
+  .about-founder,.services-memberships,.gym-home-process,.gym-home-gifts,
+  .academy-hero,.community-hero,.shop-hero,.resources-hero,.app-hero
+) {
+  background-color: #080808 !important;
+}
+html body .ds-frame[data-experience-scope='brand'] :is(
+  .about-problem-section,.about-values-stage,.services-overview,
+  .services-catalog,.gym-home-services,.gym-home-lead,.gym-home-trust
+) {
+  background-color: #ffffff !important;
+  color: #080808 !important;
+}
+html body .ds-frame[data-experience-scope='brand'] :is(
+  .about-problem-section,.services-overview,.services-catalog,.gym-home-services,
+  .gym-home-lead,.gym-home-trust
+) :is(h2,h3) {
+  color: #080808;
+}
+html body .ds-frame[data-experience-scope='brand'] :is(
+  .about-problem-section,.services-overview,.services-catalog,.gym-home-services,
+  .gym-home-lead,.gym-home-trust
+) :is(p,small) {
+  color: #444444;
+}
+/* The white/black reading rhythm is intentionally functional, not a filter on
+   the whole document: sticky navigation and fixed overlays remain reliable. */
+html body .footer {
+  background: #050505 !important;
+  color: #ffffff !important;
+  border-top: 1px solid rgba(255,255,255,.20) !important;
+}
+html body .footer a {
+  color: #dedede;
+}
+html body .footer a:hover,
+html body .footer a:focus-visible {
+  color: #ffffff;
+}
+@media (prefers-reduced-motion: reduce) {
+  html body .navbar,
+  html body .ds-frame[data-experience-scope='brand'] :is(a,button) {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}

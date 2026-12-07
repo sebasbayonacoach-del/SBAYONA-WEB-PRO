@@ -83,9 +83,9 @@ test('ediciones Colombia y España permiten contacto dirigido sin inventar reser
   await expect(section).toContainText('Consultar no supone una reserva confirmada')
 })
 
-test('modo día inicial, con opción de preferencia nocturna', async ({ page }) => {
+test('modo negro inicial, con opción de contraste claro', async ({ page }) => {
   await page.goto('/')
-  await expect(page.locator('html')).toHaveAttribute('data-bayona-theme', 'day')
+  await expect(page.locator('html')).toHaveAttribute('data-bayona-theme', 'night')
 })
 
 test('rutas principales del sitio siguen siendo accesibles tras la actualización', async ({ page }) => {
@@ -98,5 +98,36 @@ test('rutas principales del sitio siguen siendo accesibles tras la actualizació
     await expect(page.getByRole('navigation', { name: 'Navegación principal' }), route).toBeAttached()
     await expect(page.locator('body'), route).not.toContainText('Página no encontrada')
     expect(errors, route).toEqual([])
+  }
+})
+
+
+test('WEB 6 monocroma: tres experiencias accesibles y tipografía de alto contraste', async ({ page }) => {
+  await page.goto('/')
+  const experiences = page.getByRole('navigation', { name: 'Explorar las tres experiencias principales' })
+  await expect(experiences.getByRole('link', { name: /Entrenamiento online/ })).toHaveAttribute('href', '/programs')
+  await expect(experiences.getByRole('link', { name: /Parkour Lab/ })).toHaveAttribute('href', '/parkour-academy')
+  await expect(experiences.getByRole('link', { name: /BAYONA\+/ })).toHaveAttribute('href', '/app')
+  const theme = await page.evaluate(() => ({
+    page: getComputedStyle(document.querySelector('.bayona-atelier')).backgroundColor,
+    hero: getComputedStyle(document.querySelector('.atelier-hero')).backgroundColor,
+    card: getComputedStyle(document.querySelector('.bw-index')).backgroundColor,
+    heading: getComputedStyle(document.querySelector('.atelier-hero h1')).color,
+  }))
+  expect(theme.page).toBe('rgb(3, 3, 3)')
+  expect(theme.hero).toBe('rgb(2, 2, 2)')
+  expect(theme.card).toBe('rgb(255, 255, 255)')
+  expect(theme.heading).toBe('rgb(255, 255, 255)')
+})
+
+test('WEB 6 conserva los medios originales, ebook, archivo y ausencia de desbordamiento en móvil', async ({ page }) => {
+  for (const width of [360, 390, 768, 1280]) {
+    await page.setViewportSize({ width, height: 844 })
+    await page.goto('/')
+    await expect(page.locator('#archivo-real')).toHaveCount(1)
+    await expect(page.locator('#regalos-gratis')).toHaveCount(1)
+    await expect(page.locator('#plan-30-dias')).toHaveCount(1)
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)
+    expect(overflow, 'desbordamiento a ' + width + ' px').toBeLessThanOrEqual(1)
   }
 })

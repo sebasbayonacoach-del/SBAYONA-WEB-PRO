@@ -1,15 +1,15 @@
 /**
  * Preferencia visual explícita de BAYONA.
- * Día es el estado inicial editorial; la elección del visitante
- * se conserva entre rutas y sesiones en este navegador.
+ * Noche es el estado inicial de la edición monocromática BAYONA 6.
+ * El visitante conserva el control del contraste y de su preferencia.
  */
 export const SITE_THEME_KEY = 'bayona-site-theme'
 
 export function readSiteTheme() {
   try {
-    return window.localStorage.getItem(SITE_THEME_KEY) === 'night' ? 'night' : 'day'
+    return window.localStorage.getItem(SITE_THEME_KEY) === 'day' ? 'day' : 'night'
   } catch {
-    return 'day'
+    return 'night'
   }
 }
 
