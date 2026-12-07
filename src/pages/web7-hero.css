@@ -1,0 +1,443 @@
+/* BAYONA / VOLUME VII — Desktop composition, mobile scale.
+ * The same two-column stage is kept at every width >= 320px.
+ * Color identity remains black, white and neutral grey only.
+ */
+.bayona-atelier .atelier-hero.web7-hero {
+  isolation:isolate;
+  position:relative;
+  display:block;
+  min-height:max(760px,100svh) !important;
+  max-height:none !important;
+  height:auto !important;
+  background:#030303 !important;
+  overflow:hidden;
+  color:#fff;
+  padding:0 !important;
+  border-bottom:1px solid rgba(255,255,255,.25);
+}
+.bayona-atelier .web7-hero::before {
+  content:"";
+  pointer-events:none; position:absolute; inset:-12% 0 auto 34%;
+  height:95%;
+  background:radial-gradient(ellipse at 60% 45%,rgba(255,255,255,.08),transparent 60%);
+  z-index:0;
+}
+.bayona-atelier .web7-hero__grid-lines {
+  position:absolute; inset:0; z-index:0; pointer-events:none; opacity:.55;
+  background-image:
+    linear-gradient(rgba(255,255,255,.042) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.042) 1px,transparent 1px);
+  background-size:clamp(44px,6.2vw,96px) clamp(44px,6.2vw,96px);
+  mask-image:linear-gradient(90deg,transparent 2%,black 42%,black 100%);
+}
+.bayona-atelier .web7-hero__frame {
+  position:relative; z-index:2;
+  width:min(calc(100% - clamp(34px,6vw,112px)),1540px) !important;
+  margin-inline:auto;
+  display:flex;
+  flex-direction:column;
+}
+.bayona-atelier .web7-hero__top {
+  min-width:0; display:grid; grid-template-columns:auto minmax(0,1fr) auto;
+  align-items:center; gap:clamp(12px,2.4vw,36px);
+  padding-top:clamp(38px,5.6svh,83px);
+  padding-bottom:clamp(17px,2.6vw,29px);
+  border-bottom:1px solid rgba(255,255,255,.45);
+}
+.bayona-atelier .web7-hero__mark {
+  display:flex; align-items:baseline; gap:1px;
+  font:900 clamp(1.15rem,2vw,1.8rem)/1 Montserrat,Inter,sans-serif;
+  letter-spacing:-.11em; color:#fff;
+  border:1px solid #fff;
+  padding:10px 12px;
+}
+.bayona-atelier .web7-hero__mark span {
+  font-size:.55em; letter-spacing:0; vertical-align:top;
+}
+.bayona-atelier .web7-hero__top .atelier-kicker {
+  color:#e7e7e7 !important; min-width:0;
+  font:600 clamp(.59rem,.78vw,.72rem)/1.6 "DM Mono",ui-monospace,monospace;
+  letter-spacing:.14em; overflow-wrap:anywhere;
+}
+.bayona-atelier .web7-hero__top .atelier-kicker i { background:#fff !important; }
+.bayona-atelier .web7-hero__top .atelier-edition {
+  color:#fff !important; border:1px solid #777;
+  font:700 clamp(.55rem,.77vw,.68rem)/1.4 "DM Mono",ui-monospace,monospace;
+  letter-spacing:.12em; padding:9px 13px;
+  white-space:normal; text-align:center;
+}
+.bayona-atelier .web7-hero__stage {
+  display:grid;
+  grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
+  gap:clamp(14px,3.8vw,72px);
+  align-items:stretch;
+  min-height:clamp(500px,66svh,760px);
+  padding:clamp(14px,2vw,27px) 0;
+}
+.bayona-atelier .web7-hero__copy {
+  display:flex; flex-direction:column;
+  min-width:0; align-items:flex-start;
+  justify-content:center;
+  container-type:inline-size;
+  position:relative;
+  padding:clamp(6px,2.3vw,30px) 0;
+}
+.bayona-atelier .web7-hero .atelier-hero__eyebrow {
+  border-left:2px solid #fff !important;
+  padding-left:clamp(10px,1.3vw,20px);
+  margin:0 0 clamp(16px,2.25vw,35px) !important;
+  color:#c6c6c6 !important;
+  font:700 clamp(.56rem,.78vw,.78rem)/1.62 "DM Mono",ui-monospace,monospace;
+  letter-spacing:.12em;
+  max-width:42ch;
+}
+.bayona-atelier .web7-hero h1 {
+  margin:0;
+  width:100%;
+  max-width:none;
+  color:#fff !important;
+  font-family:Montserrat,Inter,sans-serif !important;
+  font-size:clamp(1.65rem,13.2cqw,7.3rem) !important;
+  font-weight:900 !important;
+  letter-spacing:-.085em !important;
+  line-height:.86 !important;
+  text-wrap:nowrap;
+}
+.bayona-atelier .web7-hero h1 .atelier-hero__person {
+  display:block;
+  white-space:nowrap;
+  font-weight:900 !important;
+  letter-spacing:-.085em;
+  line-height:.91;
+}
+.bayona-atelier .web7-hero h1 em {
+  display:block;
+  margin-top:.045em;
+  font:inherit;
+  font-weight:900 !important;
+  font-style:normal !important;
+  color:#fff !important;
+  letter-spacing:-.086em !important;
+  white-space:nowrap !important;
+}
+.bayona-atelier .web7-hero .atelier-hero__subhead {
+  color:#fff !important;
+  border:0 !important;
+  padding:0 !important;
+  margin:clamp(13px,2.7vw,35px) 0 0 !important;
+  font:750 clamp(.61rem,1.1vw,.94rem)/1.55 "DM Mono",ui-monospace,monospace;
+  letter-spacing:.20em;
+  max-width:none;
+}
+.bayona-atelier .web7-hero .atelier-hero__summary {
+  color:#bdbdbd !important;
+  margin:clamp(11px,1.7vw,22px) 0 0 !important;
+  font-size:clamp(.85rem,1.14vw,1.1rem) !important;
+  max-width:36ch;
+  line-height:1.75 !important;
+}
+.bayona-atelier .web7-hero .atelier-hero__actions {
+  margin:clamp(20px,3.3vw,45px) 0 0 !important;
+  display:flex; flex-wrap:wrap; align-items:center;
+  gap:clamp(12px,1.5vw,25px);
+  width:100%;
+}
+.bayona-atelier .web7-hero .atelier-button--light {
+  display:inline-flex; align-items:center; justify-content:space-between;
+  background:#fff !important; color:#000 !important;
+  border:1px solid #fff !important; border-radius:0 !important;
+  min-height:54px;
+  gap:15px; padding:0 clamp(14px,1.6vw,25px) !important;
+  font:850 clamp(.61rem,.77vw,.75rem)/1.2 "DM Mono",ui-monospace,monospace;
+  letter-spacing:.1em;
+  text-decoration:none;
+  transition:transform .28s ease,background .28s ease,color .28s ease;
+}
+.bayona-atelier .web7-hero .atelier-button--light:is(:hover,:focus-visible) {
+  transform:translateY(-3px);
+  background:#050505 !important;
+  color:#fff !important;
+}
+.bayona-atelier .web7-hero .atelier-text-link {
+  min-height:44px; display:inline-flex; align-items:center; gap:8px;
+  font:700 clamp(.59rem,.74vw,.72rem)/1.3 "DM Mono",ui-monospace,monospace;
+  text-decoration:none; letter-spacing:.07em;
+  border-bottom:1px solid #aaa !important; color:#fff !important;
+}
+.bayona-atelier .web7-hero .atelier-hero__value-proof {
+  color:#9e9e9e !important;
+  font:600 clamp(.48rem,.63vw,.61rem)/1.65 "DM Mono",ui-monospace,monospace;
+  letter-spacing:.1em;
+  margin:clamp(17px,2vw,29px) 0 0;
+}
+.bayona-atelier .web7-hero .atelier-hero__value-proof span { color:#fff !important; }
+
+/* Framed live 3D product studio. */
+.bayona-atelier .web7-hero__visual {
+  min-width:0;
+  min-height:clamp(455px,59svh,680px);
+  display:flex; flex-direction:column;
+  background:linear-gradient(135deg,#0d0d0d,#050505 65%);
+  border:1px solid #545454;
+  box-shadow:0 30px 90px rgba(0,0,0,.26);
+  position:relative;
+  overflow:hidden;
+}
+.bayona-atelier .web7-hero__visual::before,
+.bayona-atelier .web7-hero__visual::after {
+  content:""; position:absolute; width:24px; height:24px;
+  border:1px solid #fff; pointer-events:none; z-index:4;
+}
+.bayona-atelier .web7-hero__visual::before { top:-1px;left:-1px;border-right:0;border-bottom:0; }
+.bayona-atelier .web7-hero__visual::after { bottom:-1px;right:-1px;border-top:0;border-left:0; }
+.bayona-atelier .web7-hero__visual-top,
+.bayona-atelier .web7-hero__viewer-footer {
+  display:flex; justify-content:space-between; align-items:center;
+  gap:10px; padding:clamp(12px,1.45vw,22px);
+  color:#cacaca;
+  font:650 clamp(.52rem,.73vw,.71rem)/1.4 "DM Mono",ui-monospace,monospace;
+  letter-spacing:.12em;
+}
+.bayona-atelier .web7-hero__visual-top { border-bottom:1px solid #2e2e2e; }
+.bayona-atelier .web7-hero__viewer-footer { border-top:1px solid #303030; }
+.bayona-atelier .web7-hero__live { display:flex; align-items:center; gap:7px; color:#fff; }
+.bayona-atelier .web7-hero__live i {
+  width:6px; height:6px; background:#fff; border-radius:100%;
+  box-shadow:0 0 12px rgba(255,255,255,.65);
+}
+.bayona-atelier .web7-hero__scene {
+  position:relative; flex:1; min-height:270px; overflow:hidden;
+  background:radial-gradient(ellipse at 48% 47%,#262626 0%,#101010 35%,#050505 73%);
+}
+.bayona-atelier .web7-hero__scene canvas {
+  display:block; position:relative; z-index:2;
+  width:100% !important; height:100% !important;
+  cursor:grab;
+}
+.bayona-atelier .web7-hero__scene canvas:active { cursor:grabbing; }
+.bayona-atelier .web7-hero__scene-grid {
+  position:absolute; inset:0; pointer-events:none; opacity:.35; z-index:0;
+  background-image:
+   linear-gradient(90deg,rgba(255,255,255,.1) 1px,transparent 1px),
+   linear-gradient(rgba(255,255,255,.1) 1px,transparent 1px);
+  background-size:18% 18%;
+  mask-image:radial-gradient(ellipse,black,transparent 74%);
+}
+.bayona-atelier .web7-hero__axis {
+  position:absolute; z-index:3; pointer-events:none;
+  font:600 .58rem/1 "DM Mono",ui-monospace,monospace;
+  color:#a0a0a0; letter-spacing:.12em;
+}
+.bayona-atelier .web7-hero__axis--top { left:18px;top:17px; }
+.bayona-atelier .web7-hero__axis--bottom { right:18px;bottom:15px; }
+.bayona-atelier .web7-hero__fallback {
+  position:absolute; inset:0;
+  display:grid; place-items:center;
+  pointer-events:none;
+}
+.bayona-atelier .web7-hero__fallback-ring {
+  position:absolute;
+  width:54%; max-width:360px; aspect-ratio:1; border-radius:50%;
+  border:2px solid #cecece;
+  box-shadow:0 0 45px rgba(255,255,255,.06);
+  transform:rotateY(53deg) rotateZ(25deg);
+}
+.bayona-atelier .web7-hero__fallback-ring--two {
+  width:64%; border-width:1px; border-color:#707070;
+  transform:rotateX(67deg) rotateZ(-42deg);
+}
+.bayona-atelier .web7-hero__fallback-core {
+  color:#fff; font:900 clamp(2.4rem,5vw,4.4rem)/1 Montserrat,sans-serif;
+  letter-spacing:-.1em;
+  text-shadow:0 8px 55px rgba(255,255,255,.26);
+}
+.bayona-atelier .web7-hero__fallback-core span { font-size:.5em; vertical-align:top; }
+
+.bayona-atelier .web7-hero__modes {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
+  border-top:1px solid #404040;
+}
+.bayona-atelier .web7-hero__mode {
+  border:0; border-right:1px solid #404040;
+  background:#090909; color:#bdbdbd;
+  min-width:0; min-height:59px;
+  padding:10px clamp(7px,1vw,17px);
+  display:flex; align-items:center; justify-content:space-between; gap:7px;
+  cursor:pointer;
+  transition:background .22s ease,color .22s ease;
+}
+.bayona-atelier .web7-hero__mode:last-child { border-right:0; }
+.bayona-atelier .web7-hero__mode span {
+  font:600 clamp(.51rem,.66vw,.64rem)/1 "DM Mono",ui-monospace,monospace;
+  color:#969696;
+}
+.bayona-atelier .web7-hero__mode strong {
+  font:800 clamp(.6rem,.8vw,.74rem)/1 "DM Mono",ui-monospace,monospace;
+  letter-spacing:.07em;
+}
+.bayona-atelier .web7-hero__mode svg { flex:none; }
+.bayona-atelier .web7-hero__mode.is-active,
+.bayona-atelier .web7-hero__mode:is(:hover,:focus-visible) {
+  background:#fff; color:#000;
+}
+.bayona-atelier .web7-hero__mode.is-active span,
+.bayona-atelier .web7-hero__mode:is(:hover,:focus-visible) span { color:#525252; }
+.bayona-atelier .web7-hero__bottom {
+  display:flex; justify-content:space-between; gap:20px; align-items:center;
+  border-top:1px solid #555; padding:clamp(16px,2vw,25px) 0;
+  font:600 clamp(.56rem,.7vw,.7rem)/1.5 "DM Mono",ui-monospace,monospace;
+  color:#c5c5c5; letter-spacing:.10em;
+}
+.bayona-atelier .web7-hero__rule { flex:1; min-width:10px; height:1px; background:#444; }
+.bayona-atelier .web7-hero__bottom a {
+  display:flex; gap:10px; align-items:center;
+  color:#fff; text-decoration:none; white-space:nowrap;
+}
+.bayona-atelier .web7-hero__bottom a:hover { text-decoration:underline; }
+
+/* Three-track navigation looks like the same desktop arrangement in hand. */
+@media(max-width:760px) {
+  .bayona-atelier .atelier-hero.web7-hero { min-height:0 !important; }
+  .bayona-atelier .web7-hero__frame {
+    width:calc(100% - 30px) !important;
+  }
+  .bayona-atelier .web7-hero__top {
+    gap:8px; padding-top:clamp(91px,12svh,122px); padding-bottom:15px;
+  }
+  .bayona-atelier .web7-hero__mark { padding:7px 8px; font-size:1.2rem; }
+  .bayona-atelier .web7-hero__top .atelier-kicker {
+    font-size:clamp(.44rem,1.75vw,.58rem) !important;
+    letter-spacing:.055em;
+  }
+  .bayona-atelier .web7-hero__top .atelier-edition {
+    font-size:clamp(.42rem,1.56vw,.55rem);
+    letter-spacing:.04em; padding:5px 7px;
+    max-width:103px;
+  }
+  .bayona-atelier .web7-hero__stage {
+    grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr) !important;
+    gap:clamp(8px,2.4vw,14px);
+    min-height:0; padding:17px 0 20px;
+    align-items:stretch;
+  }
+  .bayona-atelier .web7-hero__copy { padding:9px 0; justify-content:center; }
+  .bayona-atelier .web7-hero .atelier-hero__eyebrow {
+    font-size:clamp(.47rem,1.86vw,.59rem) !important;
+    letter-spacing:.035em;
+    padding-left:7px; border-left-width:1px !important;
+    margin-bottom:clamp(15px,4vw,22px) !important;
+    line-height:1.5;
+  }
+  .bayona-atelier .web7-hero h1 {
+    font-size:clamp(1.39rem,12.9cqw,3.8rem) !important;
+    letter-spacing:-.09em !important;
+    line-height:.91 !important;
+  }
+  .bayona-atelier .web7-hero .atelier-hero__subhead {
+    margin-top:clamp(13px,3vw,23px) !important;
+    font-size:clamp(.45rem,1.85vw,.65rem);
+    letter-spacing:.075em;
+  }
+  .bayona-atelier .web7-hero .atelier-hero__summary {
+    font-size:clamp(.69rem,2.63vw,.87rem) !important;
+    line-height:1.63 !important; margin-top:13px !important;
+  }
+  .bayona-atelier .web7-hero .atelier-hero__actions {
+    display:flex; align-items:stretch; flex-direction:column;
+    gap:6px; margin-top:21px !important;
+  }
+  .bayona-atelier .web7-hero .atelier-button--light {
+    width:100%; min-height:43px; padding:0 9px !important; gap:5px;
+    font-size:clamp(.51rem,1.82vw,.63rem);
+    white-space:nowrap;
+  }
+  .bayona-atelier .web7-hero .atelier-text-link {
+    width:max-content; max-width:100%;
+    font-size:clamp(.51rem,1.86vw,.64rem);
+    min-height:43px;
+  }
+  .bayona-atelier .web7-hero .atelier-hero__value-proof {
+    font-size:clamp(.43rem,1.55vw,.53rem);
+    letter-spacing:.035em; margin-top:17px;
+  }
+  .bayona-atelier .web7-hero__visual {
+    min-height:420px; height:auto;
+  }
+  .bayona-atelier .web7-hero__visual-top,
+  .bayona-atelier .web7-hero__viewer-footer {
+    padding:9px 7px; gap:6px;
+    font-size:clamp(.4rem,1.34vw,.55rem);
+    letter-spacing:.02em; line-height:1.5;
+    flex-wrap:wrap;
+  }
+  .bayona-atelier .web7-hero__live i { width:5px; height:5px; }
+  .bayona-atelier .web7-hero__scene { min-height:296px; }
+  .bayona-atelier .web7-hero__axis { font-size:.45rem; }
+  .bayona-atelier .web7-hero__axis--top { left:8px;top:10px; }
+  .bayona-atelier .web7-hero__axis--bottom { right:8px;bottom:9px; }
+  .bayona-atelier .web7-hero__mode {
+    min-height:49px; padding:8px 3px; justify-content:center;
+    flex-wrap:wrap; gap:2px;
+  }
+  .bayona-atelier .web7-hero__mode span { font-size:.4rem; width:100%; text-align:center; }
+  .bayona-atelier .web7-hero__mode strong { font-size:clamp(.44rem,1.44vw,.55rem); }
+  .bayona-atelier .web7-hero__mode svg { display:none; }
+  .bayona-atelier .web7-hero__bottom {
+    padding:14px 0; gap:7px; font-size:clamp(.45rem,1.5vw,.56rem);
+    letter-spacing:.03em;
+  }
+  .bayona-atelier .web7-hero__bottom a { gap:3px; white-space:normal; max-width:85px; }
+  .bayona-atelier .web7-hero__bottom a svg { width:12px;flex:none; }
+  .bayona-atelier .bw-index__inner { grid-template-columns:repeat(3,minmax(0,1fr)) !important; }
+  .bayona-atelier .bw-index__item {
+    padding:15px 8px !important; gap:8px; min-width:0;
+    border-bottom:0;
+    border-right:1px solid #c5c5c5 !important;
+  }
+  .bayona-atelier .bw-index__item strong {
+    font-size:clamp(.69rem,2.55vw,.83rem) !important;
+    line-height:1.35;
+    overflow-wrap:anywhere;
+  }
+  .bayona-atelier .bw-index__item strong svg { flex:none; width:13px; }
+  .bayona-atelier .bw-index__item span { font-size:.49rem; letter-spacing:.04em; }
+  /* Both market cards remain side by side, like the desktop version. */
+  .bayona-atelier .bayona-markets__grid {
+    display:grid !important; grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    gap:9px;
+  }
+  .bayona-atelier .bayona-markets__card {
+    min-height:345px !important; height:auto; padding:15px !important; gap:0;
+  }
+  .bayona-atelier .bayona-markets__card h3 {
+    font-size:clamp(1.55rem,6.2vw,2.45rem) !important;
+    margin:20px 0 13px;
+  }
+  .bayona-atelier .bayona-markets__card p {
+    font-size:clamp(.69rem,2.32vw,.83rem) !important;
+    line-height:1.51 !important;
+    margin-bottom:18px;
+  }
+  .bayona-atelier .bayona-markets__card a {
+    font-size:clamp(.57rem,1.86vw,.69rem);
+    letter-spacing:0; align-items:flex-start;
+    overflow-wrap:anywhere; gap:4px;
+  }
+  .bayona-atelier .bayona-markets__card a svg { flex:none; width:14px; }
+}
+@media(max-width:360px) {
+  .bayona-atelier .web7-hero__frame { width:calc(100% - 24px) !important; }
+  .bayona-atelier .web7-hero__stage { gap:7px; }
+  .bayona-atelier .web7-hero .atelier-hero__summary { font-size:.68rem !important; }
+  .bayona-atelier .web7-hero__visual { min-height:395px; }
+  .bayona-atelier .web7-hero__scene { min-height:272px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .bayona-atelier .web7-hero *,
+  .bayona-atelier .web7-hero *::before,
+  .bayona-atelier .web7-hero *::after {
+    animation:none !important;
+    transition-duration:0s !important;
+    scroll-behavior:auto !important;
+  }
+}

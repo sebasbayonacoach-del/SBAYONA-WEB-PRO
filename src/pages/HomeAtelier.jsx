@@ -1,14 +1,16 @@
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowDownRight, ArrowRight, ArrowUpRight, MoveUpRight } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, MoveUpRight } from 'lucide-react'
 import BayonaRealArchive from '../components/home/BayonaRealArchive.jsx'
 import SBFlagship from '../components/home/SBFlagship.jsx'
+import HeroV7 from '../components/home/HeroV7.jsx'
 import { LandingQuickNav, LandingFreeLibrary, LandingMonthBuilder, LandingMicroLessons } from '../components/home/HomeValueLead.jsx'
 import { LandingWorldSections, LandingFAQAndBooking } from '../components/home/HomeWorldSections.jsx'
 import { trackEvent } from '../lib/analytics/analytics.js'
 import { whatsAppLink } from '../config/site.config.js'
 import './home-atelier.css'
 import './atelier-visual-revision.css'
+import './web7-hero.css'
 
 const experiences = [
   {
@@ -64,40 +66,7 @@ export default function HomeAtelier() {
 
   return (
     <div className="bayona-atelier" id="contenido-principal">
-      <section className="atelier-hero" aria-labelledby="atelier-hero-title">
-        <div className="atelier-hero__photo" role="img" aria-label="Escena editorial conceptual de entrenamiento de velocidad junto al mar" />
-        <div className="atelier-hero__shade" aria-hidden="true" />
-        <span className="atelier-hero__visual-note">VISUAL EDITORIAL CONCEPTUAL</span>
-        <div className="atelier-hero__signature" aria-hidden="true">
-          <span>01 / HUMAN MOTION</span>
-          <strong>ADAPTACIÓN.<br />CONTROL.<br />LIBERTAD.</strong>
-          <span>SCIENCE × MOVEMENT</span>
-        </div>
-        <div className="atelier-frame atelier-hero__content">
-          <div className="atelier-hero__prelude">
-            <span className="atelier-kicker">SEBASTIÁN BAYONA <i aria-hidden="true" /> HUMAN MOVEMENT STUDIO</span>
-            <span className="atelier-edition">COLOMBIA × ESPAÑA</span>
-          </div>
-          <div className="atelier-hero__statement">
-            <p className="atelier-hero__eyebrow">DONDE LA CIENCIA SE ENCUENTRA CON EL MOVIMIENTO</p>
-            <h1 id="atelier-hero-title"><span className="atelier-hero__person">SEBASTIÁN</span><em>BAYONA.</em></h1>
-            <p className="atelier-hero__subhead">EL ARTE DE MOVERTE</p>
-            <p className="atelier-hero__summary">De Colombia a España: entrenamiento online, parkour y recursos para avanzar con criterio. Una forma de moverte que empieza contigo.</p>
-            <div className="atelier-hero__actions">
-              <a className="atelier-button atelier-button--light" href="#ediciones" onClick={() => trackEvent('studio_home_market_hero', { source: 'home_hero' })}>
-                EXPLORA TU EXPERIENCIA <ArrowUpRight size={17} strokeWidth={1.6} aria-hidden="true" />
-              </a>
-              <a className="atelier-text-link" href="#regalos-gratis" onClick={() => trackEvent('studio_home_free_hero', { source: 'home_hero' })}>RECURSOS GRATIS <ArrowDownRight size={17} strokeWidth={1.5} aria-hidden="true" /></a>
-            </div>
-            <p className="atelier-hero__value-proof">GUÍAS GRATUITAS <span>·</span> PLAN INICIAL DE 4 SEMANAS <span>·</span> SIN REGISTRO</p>
-          </div>
-          <div className="atelier-hero__foot">
-            <span>COLOMBIA / ESPAÑA / ONLINE / PARKOUR</span>
-            <span className="atelier-hero__hairline" aria-hidden="true" />
-            <a href="#manifiesto">DESLIZA PARA DESCUBRIR <ArrowDownRight size={17} strokeWidth={1.4} aria-hidden="true" /></a>
-          </div>
-        </div>
-      </section>
+      <HeroV7 />
 
 
 
