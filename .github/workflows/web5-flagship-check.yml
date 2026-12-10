@@ -1,4 +1,4 @@
-name: BAYONA WEB 7.0 · 3D desktop/mobile parity
+name: BAYONA WEB 7.1 · Maestro Design System
 
 on:
   push:
@@ -6,6 +6,7 @@ on:
       - feature/web5-flagship-home-navigation-20261119
       - feature/web6-monochrome-editorial-20261207
       - feature/web7-desktop-mobile-3d-20261207
+      - feature/web7-maestro-design-system-20261210
   pull_request:
     branches:
       - feature/coachos-academy-library-20261106
@@ -21,7 +22,7 @@ jobs:
     env:
       CI: 'true'
     steps:
-      - name: Código de WEB 5.0
+      - name: Código de BAYONA VII
         uses: actions/checkout@v4
       - name: Node.js
         uses: actions/setup-node@v4
@@ -31,13 +32,21 @@ jobs:
       - name: Instalar con versiones bloqueadas
         run: npm ci --no-audit --no-fund
       - name: Lint de componentes editados
-        run: npx eslint src/components/Layout.jsx src/pages/HomeAtelier.jsx src/components/home/HeroV7.jsx src/components/home/HeroV7Scene.jsx e2e/bayona-web5-home-20261119.spec.js
+        run: npx eslint src/components/Layout.jsx src/pages/HomeAtelier.jsx src/components/home/HeroV7.jsx src/components/home/HeroV7Scene.jsx src/engine/config/theme.js e2e/bayona-web5-home-20261119.spec.js e2e/bayona-maestro-visual.spec.js
       - name: Build público y auditorías
         run: npm run build
       - name: Preparar navegador de pruebas
         run: npx playwright install --with-deps chromium
-      - name: Validar portada, CTA, PDF y vista móvil
-        run: npx playwright test e2e/bayona-web5-home-20261119.spec.js --reporter=list
+      - name: Validar portada, 3D, CTA, PDF y capturas visuales por ruta
+        run: npx playwright test e2e/bayona-web5-home-20261119.spec.js e2e/bayona-maestro-visual.spec.js --reporter=list
+      - name: Guardar capturas desktop y móvil de las rutas principales
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bayona-web7-maestro-visual
+          path: test-results/maestro-*.png
+          if-no-files-found: warn
+          retention-days: 7
       - name: Recopilar evidencias cuando falle
         if: failure()
         uses: actions/upload-artifact@v4
