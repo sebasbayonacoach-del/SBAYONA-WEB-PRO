@@ -432,6 +432,108 @@
   .bayona-atelier .web7-hero__visual { min-height:395px; }
   .bayona-atelier .web7-hero__scene { min-height:272px; }
 }
+/* BAYONA MAESTRO · móvil pequeño.
+   Conserva exactamente los elementos, interacción y escena de escritorio.
+   Sólo recompone la retícula cuando las dos columnas obligaban a utilizar
+   letras de 7px y dejaban los controles prácticamente ilegibles. */
+@media (max-width: 520px) {
+  .bayona-atelier .web7-hero__top {
+    padding-top: clamp(88px, 12svh, 112px);
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 10px 12px;
+  }
+  .bayona-atelier .web7-hero__top .atelier-kicker {
+    font-size: .64rem !important;
+    letter-spacing: .06em;
+  }
+  .bayona-atelier .web7-hero__top .atelier-edition {
+    grid-column: 2;
+    justify-self: start;
+    font-size: .59rem;
+    max-width: none;
+    padding: 5px 8px;
+  }
+  .bayona-atelier .web7-hero__stage {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 24px;
+    min-height: 0;
+    padding-top: 23px;
+    padding-bottom: 27px;
+  }
+  .bayona-atelier .web7-hero__copy {
+    padding: 12px 0 0;
+  }
+  .bayona-atelier .web7-hero .atelier-hero__eyebrow {
+    font-size: .69rem !important;
+    letter-spacing: .07em;
+    margin-bottom: 20px !important;
+    max-width: 38ch;
+  }
+  .bayona-atelier .web7-hero h1 {
+    font-size: clamp(2.2rem, 11.6cqw, 3.6rem) !important;
+    line-height: .92 !important;
+  }
+  .bayona-atelier .web7-hero .atelier-hero__subhead {
+    font-size: .76rem;
+    letter-spacing: .12em;
+  }
+  .bayona-atelier .web7-hero .atelier-hero__summary {
+    font-size: .94rem !important;
+    line-height: 1.65 !important;
+    max-width: 42ch;
+  }
+  .bayona-atelier .web7-hero .atelier-hero__actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px !important;
+  }
+  .bayona-atelier .web7-hero .atelier-button--light {
+    width: auto;
+    min-height: 48px;
+    padding-inline: 16px !important;
+    font-size: .72rem;
+  }
+  .bayona-atelier .web7-hero .atelier-text-link {
+    min-height: 48px;
+    font-size: .7rem;
+  }
+  .bayona-atelier .web7-hero .atelier-hero__value-proof {
+    font-size: .59rem;
+    letter-spacing: .06em;
+  }
+  .bayona-atelier .web7-hero__visual { min-height: 398px; }
+  .bayona-atelier .web7-hero__scene { min-height: 265px; }
+  .bayona-atelier .web7-hero__visual-top,
+  .bayona-atelier .web7-hero__viewer-footer {
+    font-size: .61rem;
+    padding: 11px 12px;
+    letter-spacing: .04em;
+  }
+  .bayona-atelier .web7-hero__mode { min-height: 48px; }
+  .bayona-atelier .web7-hero__mode span { font-size: .6rem; }
+  .bayona-atelier .web7-hero__mode strong { font-size: .7rem; }
+  .bayona-atelier .web7-hero__bottom { font-size: .61rem; }
+  .bayona-atelier .bayona-markets__grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 12px;
+  }
+  .bayona-atelier .bayona-markets__card {
+    min-height: 0 !important;
+    padding: 25px !important;
+  }
+  .bayona-atelier .bayona-markets__card h3 {
+    font-size: clamp(2.1rem, 9vw, 3rem) !important;
+  }
+  .bayona-atelier .bayona-markets__card p {
+    font-size: .9rem !important;
+    line-height: 1.65 !important;
+  }
+  .bayona-atelier .bayona-markets__card a {
+    font-size: .7rem;
+  }
+}
+
 @media(prefers-reduced-motion:reduce) {
   .bayona-atelier .web7-hero *,
   .bayona-atelier .web7-hero *::before,
