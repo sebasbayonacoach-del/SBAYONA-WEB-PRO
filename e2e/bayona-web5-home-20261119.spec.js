@@ -132,17 +132,21 @@ test('WEB 6 conserva los medios originales, ebook, archivo y ausencia de desbord
   }
 })
 
-test('WEB 7 mantiene la misma composición de escritorio en móvil y ofrece 3D real', async ({ page }) => {
+test('WEB 7 conserva contenido y 3D, con reflow accesible en pantallas pequeñas', async ({ page }) => {
   for (const width of [320, 360, 390, 768, 1280]) {
     await page.setViewportSize({ width, height: 900 })
     await page.goto('/')
     const grid = await page.locator('.web7-hero__stage').evaluate((node) => {
       const copy = node.querySelector('.web7-hero__copy').getBoundingClientRect()
       const visual = node.querySelector('.web7-hero__visual').getBoundingClientRect()
-      return { x1: copy.x, x2: copy.right, y1: copy.y, x3: visual.x, y3: visual.y, width: visual.width }
+      return { x1: copy.x, x2: copy.right, y1: copy.y, y2: copy.bottom, x3: visual.x, y3: visual.y, width: visual.width }
     })
-    expect(grid.x2, 'titular a la izquierda del objeto 3D a ' + width).toBeLessThanOrEqual(grid.x3 + 1)
-    expect(Math.abs(grid.y1 - grid.y3), 'la misma fila a ' + width).toBeLessThanOrEqual(2)
+    if (width <= 520) {
+      expect(grid.y3, 'escena 3D después del titular a ' + width).toBeGreaterThanOrEqual(grid.y2 - 2)
+    } else {
+      expect(grid.x2, 'titular a la izquierda del objeto 3D a ' + width).toBeLessThanOrEqual(grid.x3 + 1)
+      expect(Math.abs(grid.y1 - grid.y3), 'misma fila a ' + width).toBeLessThanOrEqual(2)
+    }
     expect(grid.width, 'panel 3D visible a ' + width).toBeGreaterThan(110)
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)
     expect(overflow, 'sin desbordamiento a ' + width).toBeLessThanOrEqual(1)
