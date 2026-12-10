@@ -1,6 +1,4 @@
-/* BAYONA PRIME — una sola identidad entre rutas.
-   Las fotografías se reservan para escenarios de página completos; ninguna
-   tarjeta de contenido presenta fotografías en su interior. */
+/* BAYONA VII — identidad compartida y media real preservada en cada ruta. */
 .ds-frame:not([data-experience-scope='system']) {
   --bayona-unity-surface: var(--bayona-surface-1, var(--black-2));
   --bayona-unity-border: var(--bayona-hairline, 1px solid rgba(255,255,255,.14));
@@ -25,15 +23,10 @@
   border-radius: 0;
 }
 
-/* Las tarjetas editoriales siguen siendo tipográficas. Las cuatro familias
-   gym-first son una excepción deliberada: su fotografía es parte del producto. */
-.ds-frame:not([data-experience-scope='system']) :is(
-  .ds-card,
-  [class*='-card']:not(.gym-service-card):not(.gym-gift-card):not(.shop-product-card):not(.services-path-card),
-  [class*='-tile']
-) :is(img, picture, video, canvas, iframe) {
-  display: none !important;
-}
+/* Se conservan las fotografías, vídeos y canvas que los componentes ya renderizan.
+   Ocultar todos los medios de las cards borraba contenido real en silencio.
+   Las páginas siguen decidiendo su composición y los medios heredan el
+   tratamiento monocromático global, sin sustituir sus fuentes originales. */
 .ds-frame:not([data-experience-scope='system']) :is(
   .ds-card,
   [class*='-card'],
