@@ -156,3 +156,46 @@ test('WEB 7 mantiene la misma composición de escritorio en móvil y ofrece 3D r
   const capability = await page.evaluate(() => Boolean(document.createElement('canvas').getContext('webgl')))
   if (capability) await expect(page.locator('.web7-hero__scene canvas')).toBeVisible()
 })
+
+test('BAYONA VII: portada 3D legible y operable en un móvil real', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/')
+  const stage = page.locator('.web7-hero__stage')
+  const metrics = await stage.evaluate((element) => {
+    const summary = element.querySelector('.atelier-hero__summary')
+    const action = element.querySelector('.atelier-button--light')
+    return {
+      columns: getComputedStyle(element).gridTemplateColumns.split(' ').length,
+      summaryFont: parseFloat(getComputedStyle(summary).fontSize),
+      actionHeight: action.getBoundingClientRect().height,
+      horizontalOverflow: document.documentElement.scrollWidth - innerWidth,
+    }
+  })
+  expect(metrics.columns).toBe(1)
+  expect(metrics.summaryFont).toBeGreaterThanOrEqual(14)
+  expect(metrics.actionHeight).toBeGreaterThanOrEqual(44)
+  expect(metrics.horizontalOverflow).toBeLessThanOrEqual(1)
+  const orbit = page.getByRole('button', { name: /ÓRBITA/ })
+  const impulse = page.getByRole('button', { name: /IMPULSO/ })
+  await expect(orbit).toHaveAttribute('aria-pressed', 'true')
+  await impulse.click()
+  await expect(impulse).toHaveAttribute('aria-pressed', 'true')
+  await expect(orbit).toHaveAttribute('aria-pressed', 'false')
+  await expect(page.locator('.web7-hero__visual')).toContainText('FUERZA')
+  const markets = page.locator('.bayona-markets__grid')
+  expect(await markets.evaluate(el => getComputedStyle(el).gridTemplateColumns.split(' ').length)).toBe(1)
+})
+
+test('BAYONA VII: si falla WebGL, permanece el contenido y la navegación', async ({ page }) => {
+  await page.addInitScript(() => {
+    const original = HTMLCanvasElement.prototype.getContext
+    HTMLCanvasElement.prototype.getContext = function(type, ...args) {
+      if (type === 'webgl' || type === 'webgl2' || type === 'experimental-webgl') return null
+      return original.call(this, type, ...args)
+    }
+  })
+  await page.goto('/')
+  await expect(page.locator('.web7-hero__fallback')).toBeVisible()
+  await expect(page.getByRole('heading', { level: 1, name: 'SEBASTIÁN BAYONA.' })).toBeVisible()
+  await expect(page.locator('.web7-hero .atelier-button--light')).toHaveAttribute('href', '#ediciones')
+})
