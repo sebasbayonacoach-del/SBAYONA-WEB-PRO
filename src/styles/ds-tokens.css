@@ -22,9 +22,9 @@
   /* ---------------------------------------------------------------------
      1. COLOR — acento y neutros (alias de styles.css / theme.js)
      --------------------------------------------------------------------- */
-  --ds-color-accent: var(--orange);            /* #F4A261 · acento principal (R9.1) */
-  --ds-color-accent-fire: var(--orange-fire);  /* #E76F51 */
-  --ds-color-accent-deep: var(--orange-deep);  /* #D45D38 */
+  --ds-color-accent: var(--orange);            /* blanco · edición monocromática 7 */
+  --ds-color-accent-fire: var(--orange-fire);  /* gris claro */
+  --ds-color-accent-deep: var(--orange-deep);  /* gris medio */
   --ds-color-ink: var(--white);                /* texto principal */
   --ds-color-muted: var(--muted);              /* #A3A3A3 · texto secundario */
   --ds-color-dim: var(--gray-dim);             /* #6b6b6b · microcopy/apoyo */
@@ -51,11 +51,11 @@
      --------------------------------------------------------------------- */
   --ds-border-width: 1px;
   --ds-border-color: var(--v2-glass-border);        /* rgba(255,255,255,0.1) */
-  --ds-border-color-hover: var(--v2-glass-border-hover); /* acento al 42 % */
+  --ds-border-color-hover: rgba(255,255,255,.46); /* acento al 42 % */
   --ds-border-hairline: var(--ds-border-width) solid var(--ds-border-color);
 
   --ds-shadow-lift: var(--v2-lift);        /* contacto + caída larga */
-  --ds-shadow-lift-warm: var(--v2-lift-warm); /* elevación con brasa cálida */
+  --ds-shadow-lift-warm: var(--ds-shadow-lift); /* alias histórico, elevación neutra */
 
   /* ---------------------------------------------------------------------
      4. RADIO DE BORDE — el canto afilado es identidad de marca (R9.5).
@@ -210,13 +210,13 @@
   --ds-plane-void: #050505;
   --ds-plane-coal: #08080a;
   --ds-plane-graphite: #0d0d0f;
-  --ds-plane-bone: #e8e3dc;
+  --ds-plane-bone: #e8e8e8;
   /* Medido con probe-contraste a 4,15-4,40 sobre el fondo de las rutas (umbral
      4,5 para rótulo pequeño). Era #b8b1a8; subido dentro del mismo hueso. */
-  --ds-plane-bone-dim: #c6c0b8;
+  --ds-plane-bone-dim: #c6c6c6;
 
   --ds-hairline-color: rgba(255, 255, 255, 0.12);
-  --ds-hairline-signal: rgba(244, 162, 97, 0.55);
+  --ds-hairline-signal: rgba(255, 255, 255, 0.55);
   --ds-hairline: var(--ds-border-width) solid var(--ds-hairline-color);
   --ds-hairline-signal-line: var(--ds-border-width) solid var(--ds-hairline-signal);
 
