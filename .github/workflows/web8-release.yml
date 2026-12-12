@@ -1,0 +1,53 @@
+name: BAYONA WEB 8.0 · reinvención y control de calidad
+
+on:
+  push:
+    branches:
+      - feature/web8-bayona-reinvention-20261212
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  release-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CI: 'true'
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v4
+      - name: Instalar Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Dependencias reproducibles
+        run: npm ci --no-audit --no-fund
+      - name: Revisión estática de componentes editados
+        run: npx eslint src/App.jsx src/pages/HomeV8.jsx src/components/home/HeroV8Scene.jsx e2e/bayona-web8-identity.spec.js e2e/bayona-web8-visual.spec.js
+      - name: Compilación y auditoría de producción
+        run: npm run build
+      - name: Instalar Chromium para pruebas visuales
+        run: npx playwright install --with-deps chromium
+      - name: Probar identidad, rutas, accesos, PDFs, WebGL y visuales
+        run: npx playwright test e2e/bayona-web8-identity.spec.js e2e/bayona-web8-visual.spec.js --reporter=list
+      - name: Guardar capturas visuales desktop y móvil
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bayona-web8-visual
+          path: test-results/bayona-v8-*.png
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Guardar trazas de regresión cuando falle
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bayona-web8-test-traces
+          path: |
+            test-results/playwright/
+            playwright-report/
+          if-no-files-found: warn
+          retention-days: 7
