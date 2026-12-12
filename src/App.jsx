@@ -17,7 +17,7 @@ import ConsentBanner from './components/consent/ConsentBanner.jsx'
 import Breadcrumb from './components/navigation/Breadcrumb.jsx'
 import TranslateOffer from './components/TranslateOffer.jsx'
 import { BAYONA_APP_ENTRY_URL } from './config/bayonaAppIntegration.js'
-import Home from './pages/HomeAtelier'
+import Home from './pages/HomeV8'
 import JourneyGuide from './components/journey/JourneyGuide.jsx'
 import { StudioJourneyHeader, StudioJourneyOutro } from './components/journey/StudioJourney.jsx'
 import CinematicGlobalChapters from './components/experience/CinematicGlobalChapters.jsx'
@@ -153,6 +153,7 @@ function Site() {
   const isSystemRoute = routeStartsWith(pathname, SYSTEM_ROUTES)
   const isProductRoute = routeStartsWith(pathname, PRODUCT_ROUTES)
   const showEditorialChrome = !isProductRoute && !isSystemRoute
+  const showJourneyChrome = showEditorialChrome && pathname !== '/'
   const showGuidedChrome = false // Public editorial pages are content-first: no mission/HUD/game overlays.
   const showSiteFooter = showEditorialChrome || routeStartsWith(pathname, FOOTER_ROUTES)
   const experienceScope = isSystemRoute || isProductRoute ? 'system' : 'brand'
@@ -233,7 +234,7 @@ function Site() {
             en home, recepción ni internas. Ver Breadcrumb.jsx.
           */}
           <Breadcrumb />
-          {showEditorialChrome ? <StudioJourneyHeader /> : null}
+          {showJourneyChrome ? <StudioJourneyHeader /> : null}
           <Suspense fallback={<RouteFallback />}>
             <Routes>
               <Route path="/" element={<Home />} />
@@ -267,7 +268,7 @@ function Site() {
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>
-          {showEditorialChrome ? <StudioJourneyOutro /> : null}
+          {showJourneyChrome ? <StudioJourneyOutro /> : null}
           {/*
             Cierre del recorrido: anuncia la siguiente parada. Montado aquí una
             sola vez, así las 9 páginas del itinerario lo reciben sin tocar su
@@ -296,7 +297,7 @@ function Site() {
         </Suspense>
       ) : null}
       {/* Traducción contextual solo cuando hace falta. */}
-      <TranslateOffer />
+      {pathname !== '/' ? <TranslateOffer /> : null}
       <ConsentBanner />
       {showGuidedChrome ? <CoachGuidedVisit /> : null}
     </>
