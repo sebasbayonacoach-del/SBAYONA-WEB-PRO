@@ -25,3 +25,6 @@ Versión anterior WEB9: commit fc22007a378d9598ee84590d1591482c2ab43409, desplie
 
 ## Alcance
 Un recorrido 3D cinematográfico de 2 minutos, no un videojuego de exploración libre. Dos minutos aplica solo al modo guiado; el visitante puede pausar, saltar o ir a su propio ritmo. Las páginas internas mantienen sus contenidos y estilos anteriores.
+
+## Corrección de robustez multibrowser
+Los salones pueden ocupar alturas diferentes en Chromium/Ubuntu y en móviles. La cámara, reloj, etapa activa y reproducción guiada se sincronizan con los topes absolutos medidos de cada salón, no con un múltiplo fijo de la altura de ventana. Seleccionar un salón navega sin animación CSS residual y marca esa etapa de manera inmediata. El test de reloj virtual exige minuto 01 a mitad y 02:00 al terminar.

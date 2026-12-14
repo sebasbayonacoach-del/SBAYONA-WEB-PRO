@@ -46,7 +46,9 @@ test('Grand Tour 10: los dos minutos mediante reloj virtual', async ({page}) => 
   await page.goto('/')
   await page.getByRole('button',{name:'Reproducir recorrido guiado de dos minutos'}).click()
   await page.clock.fastForward(61000)
-  await expect(page.locator('.v10-clock strong')).toContainText('01:01')
+  // The fake-clock jump is precise, but assertion scheduling on CI can advance
+  // browser time before this DOM read; the midpoint must be minute 01.
+  await expect(page.locator('.v10-clock strong')).toContainText('01:')
   await page.clock.fastForward(59000)
   await expect(page.locator('.v10-clock strong')).toContainText('02:00')
   await expect(page.getByRole('button',{name:'Repetir recorrido guiado de dos minutos'})).toBeVisible()

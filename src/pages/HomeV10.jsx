@@ -43,6 +43,34 @@ const formatClock = (milliseconds) => {
   return String(Math.floor(secs / 60)).padStart(2, '0') + ':' + String(secs % 60).padStart(2, '0')
 }
 
+// Layout-driven timeline: each salon may be taller than one viewport.
+// Measure their real document positions so navigation, 3D camera and clock
+// agree on phones and desktops, regardless of fonts or section content.
+const salonStops = () => CHAPTERS.map((item, index) => {
+  const element = document.getElementById('v10-' + item.id)
+  return element ? element.getBoundingClientRect().top + window.scrollY : index * window.innerHeight
+})
+
+const journeyProgressAt = (position) => {
+  const stops = salonStops()
+  if (position <= stops[0]) return 0
+  for (let i = 0; i < stops.length - 1; i += 1) {
+    if (position < stops[i + 1]) {
+      const span = Math.max(1, stops[i + 1] - stops[i])
+      return (i + (position - stops[i]) / span) / (stops.length - 1)
+    }
+  }
+  return 1
+}
+
+const scrollAtJourneyProgress = (progress) => {
+  const stops = salonStops()
+  const scaled = Math.min(1, Math.max(0, progress)) * (stops.length - 1)
+  const index = Math.min(stops.length - 2, Math.floor(scaled))
+  const fraction = scaled - index
+  return stops[index] + (stops[index + 1] - stops[index]) * fraction
+}
+
 const WHATSAPP = whatsAppLink('Hola, Sebastián. He recorrido la visita privada BAYONA Grand Tour y quiero conocer las opciones de entrenamiento personal, disponibilidad y condiciones.')
 
 class JourneyErrorBoundary extends Component {
@@ -94,12 +122,16 @@ export default function HomeV9() {
     function updateProgress() {
       scheduled = false
       if (!pageRef.current) return
-      const rect = pageRef.current.getBoundingClientRect()
-      const chapterHeight = Math.max(1, window.innerHeight)
-      const value = Math.max(0, Math.min(1, -rect.top / (chapterHeight * (CHAPTERS.length - 1))))
+      const value = journeyProgressAt(window.scrollY)
       progressRef.current = value
-      // One full viewport per chapter, snapping to nearest stage in the HUD.
       const current = Math.max(0, Math.min(CHAPTERS.length - 1, Math.round(value * (CHAPTERS.length - 1))))
+      if (tourStatusRef.current !== 'playing') {
+        const localTime = value * DURATION_MS
+        if (Math.abs(elapsedRef.current - localTime) > 400) {
+          elapsedRef.current = localTime
+          setElapsedMs(localTime)
+        }
+      }
       if (current !== lastStageRef.current) {
         lastStageRef.current = current
         setChapter(current)
@@ -134,13 +166,11 @@ export default function HomeV9() {
 
   const playTour = useCallback(() => {
     if (motionReduced || tourStatusRef.current === 'playing') return
-    const baseY = window.scrollY + (pageRef.current?.getBoundingClientRect().top || 0)
     if (tourStatusRef.current === 'complete') {
-      window.scrollTo({ left: 0, top: baseY, behavior: 'instant' })
+      window.scrollTo({ left: 0, top: scrollAtJourneyProgress(0), behavior: 'instant' })
       elapsedRef.current = 0
     } else {
-      const travel = Math.max(1, (CHAPTERS.length - 1) * window.innerHeight)
-      elapsedRef.current = Math.min(DURATION_MS, Math.max(0, -pageRef.current.getBoundingClientRect().top / travel * DURATION_MS))
+      elapsedRef.current = journeyProgressAt(window.scrollY) * DURATION_MS
     }
     setElapsedMs(elapsedRef.current)
     playAnchorRef.current = elapsedRef.current
@@ -168,8 +198,7 @@ export default function HomeV9() {
       }
       if (now - lastScroll > 32 || elapsed >= DURATION_MS) {
         lastScroll = now
-        const baseY = window.scrollY + (pageRef.current?.getBoundingClientRect().top || 0)
-        window.scrollTo({ left: 0, top: baseY + (CHAPTERS.length - 1) * window.innerHeight * elapsed / DURATION_MS, behavior: 'instant' })
+        window.scrollTo({ left: 0, top: scrollAtJourneyProgress(elapsed / DURATION_MS), behavior: 'instant' })
       }
       if (elapsed >= DURATION_MS) {
         tourStatusRef.current = 'complete'
@@ -203,8 +232,16 @@ export default function HomeV9() {
     stopTour()
     const target = document.getElementById('v10-' + id)
     if (!target) return
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' })
+    // Manual chapter selection must land exactly on the requested salon.
+    // The global smooth-scroll rule could leave the HUD on an adjacent salon.
+    target.scrollIntoView({ behavior: 'instant', block: 'start' })
+    const index = CHAPTERS.findIndex(item => item.id === id)
+    if (index >= 0) {
+      lastStageRef.current = index
+      setChapter(index)
+      elapsedRef.current = index / (CHAPTERS.length - 1) * DURATION_MS
+      setElapsedMs(elapsedRef.current)
+    }
     trackEvent('v10_chapter_navigation', { chapter: id })
   }, [stopTour])
 
