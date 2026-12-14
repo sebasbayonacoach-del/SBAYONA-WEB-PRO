@@ -1,0 +1,53 @@
+name: BAYONA WEB 9.0 · Viaje inmersivo 3D
+
+on:
+  push:
+    branches:
+      - feature/web9-immersive-journey-20261213
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  immersive-journey-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CI: 'true'
+    steps:
+      - name: Código de BAYONA
+        uses: actions/checkout@v4
+      - name: Node.js 22 reproducible
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Instalar dependencias
+        run: npm ci --no-audit --no-fund
+      - name: Lint de la experiencia
+        run: npx eslint src/App.jsx src/pages/HomeV9.jsx src/components/home/BayonaJourneyScene.jsx e2e/bayona-web9-journey.spec.js
+      - name: Compilación pública y auditorías
+        run: npm run build
+      - name: Navegador para pruebas 3D
+        run: npx playwright install --with-deps chromium
+      - name: Verificar viaje, scroll, WebGL, móvil, negocio y capturas
+        run: npx playwright test e2e/bayona-web9-journey.spec.js --reporter=list
+      - name: Guardar capturas del viaje 3D
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bayona-web9-3d-journey
+          path: test-results/bayona-web9-*.png
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Conservar trazas si falla
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bayona-web9-regression-traces
+          path: |
+            test-results/playwright/
+            playwright-report/
+          if-no-files-found: warn
+          retention-days: 7
