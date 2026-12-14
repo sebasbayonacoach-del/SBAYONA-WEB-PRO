@@ -1,0 +1,50 @@
+name: BAYONA WEB 10.0 · European Grand Tour
+on:
+  push:
+    branches:
+      - feature/web10-european-grand-tour-20261213
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  grand-tour-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CI: 'true'
+    steps:
+      - name: Código de BAYONA
+        uses: actions/checkout@v4
+      - name: Node.js 22 reproducible
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Instalar dependencias
+        run: npm ci --no-audit --no-fund
+      - name: Validar React, escena 3D y pruebas
+        run: npx eslint src/App.jsx src/pages/HomeV10.jsx src/components/home/BayonaGrandTourScene.jsx e2e/bayona-web10-grand-tour.spec.js
+      - name: Compilar web y ejecutar auditorías de producción
+        run: npm run build
+      - name: Instalar Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Probar Grand Tour real, duración de 120 segundos, móvil y accesibilidad
+        run: npx playwright test e2e/bayona-web10-grand-tour.spec.js --reporter=list
+      - name: Guardar capturas del Grand Tour
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bayona-web10-european-visual
+          path: test-results/bayona-web10-*.png
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Guardar trazas de regresión
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bayona-web10-regression
+          path: |
+            test-results/playwright/
+            playwright-report/
+          if-no-files-found: warn
+          retention-days: 7
