@@ -14,7 +14,7 @@ Los presupuestos vencieron el 19/12/2026. Los importes siguientes son histórico
 | Producto | Referencia | 1 muestra bordada (IVA incl.) | 10 uds (IVA incl.) | 25 uds (IVA incl.) |
 |---|---|---:|---:|---:|
 | Camiseta | Stanley/Stella Creator 2.0 STTU169 | 89,26 € | 243,09 € | 248,33 € |
-| Hoodie | Stanley/Stella Cruiser 2.0 STSU177 | 116,85 € | 518,97 € | 1.185,28 € |
+| Hoodie | Stanley/Stella Cruiser 2.0 STSU177 | 116,85 € | 518,97 € | 1.186,28 € |
 | Gorra | Atlantis Dad Hat-S | 85,43 € | 217,68 € | 448,18 € |
 
 **Importante:** Los importes de lote por producto incluyen su prenda, bordado, preparación/picaje asignados en el PDF y etiqueta/embolsado cuando figuran. El envío del pedido (9,90 € IVA incluido) se suma una sola vez. Totales de las tres referencias:
@@ -22,7 +22,7 @@ Los presupuestos vencieron el 19/12/2026. Los importes siguientes son histórico
 - 10 unidades de cada (30 prendas): 989,64 € IVA incluido.
 - 25 unidades de cada (75 prendas): 2.141,01 € IVA incluido.
 
-Los totales anteriores excluyen la línea alternativa DTF de camiseta. Se ha retirado del total del presupuesto P263705 la opción DTF de 152,90 € + IVA y del P263707 la opción DTF de 347,40 € + IVA. En P263706 se ha retirado la opción DTF de 32,27 € + IVA. No sumar simultáneamente DTF y bordado.
+Los totales anteriores excluyen la línea alternativa DTF de camiseta. En el lote de 25 unidades, la suma de las líneas redondeadas por producto y envío puede diferir en unos céntimos del total del presupuesto; prevalece el total general calculado retirando la línea DTF con su IVA (2.141,01 €). Se ha retirado del total del presupuesto P263705 la opción DTF de 152,90 € + IVA y del P263707 la opción DTF de 347,40 € + IVA. En P263706 se ha retirado la opción DTF de 32,27 € + IVA. No sumar simultáneamente DTF y bordado.
 
 ## Desglose de los costes fijos y variables identificados
 
