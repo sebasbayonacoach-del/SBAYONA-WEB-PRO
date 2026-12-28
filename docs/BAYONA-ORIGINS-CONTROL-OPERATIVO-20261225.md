@@ -69,3 +69,38 @@
 3. Obtener precio actual de STSU177 y confirmación de bordado específico; mantener STTU169/STSU178 diferenciadas.
 4. No generar pedido de muestra: solo simular el desglose y detenerse antes del pago cuando haya autorización y acceso a la cuenta.
 5. Mantener la PR en borrador hasta cotizaciones vigentes, muestra física, verificación legal y pruebas comerciales.
+
+
+---
+
+## Actualización operativa — 28/12/2026
+
+### Gmail: búsqueda ejecutada hoy
+- Se consultó el buzón con búsqueda general posterior al 25/12 y búsquedas individuales por remitente para Printful, Muchacho Studio, 8Merch, Gor Factory, Protex, MLS y Bullfeet.
+- No se detectaron respuestas nuevas de proveedores desde la última consulta de Printful enviada el 24/12/2026.
+- La búsqueda individual devuelve: Muchacho Studio, únicamente mensajes históricos hasta 23/11; Protex, respuesta histórica del 18/11 pidiendo diseños; MLS, respuesta histórica del 25/11 indicando falta de capacidad. No aparecen mensajes de 8Merch ni Bullfeet en la búsqueda de remitente; Gor Factory solo tiene la derivación histórica del 18/11.
+- El aviso de Google del 25/12 sigue presente: almacenamiento de 15 GB al 1.847%; Google afirma que los mensajes enviados a la cuenta rebotan y no pueden recuperarse desde esa fecha. La búsqueda de Gmail sí funciona para mensajes existentes. No se ha probado envío nuevo y no se ha intentado enviar a proveedores para evitar un rebote conocido.
+
+### Nueva alternativa local identificada: Publika Gestión Publicitaria SL
+- Gor Factory recomendó por correo del 18/11/2026 a Publika Gestión Publicitaria SL, teléfono +34 962 912 009.
+- Una ficha pública de contratación del Estado identifica a PUBLIKA GESTION PUBLICITARIA SLU, NIF B98012859, dirección Enric Valor 2, 46870 Ontinyent (Valencia), y correo administracion@publika-laborex.es. Fuente pública: https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=GgWwA%2FUb2EUa%2F%2BUUiMs7vsiBrvgBqGgX%2Bi1r3JwSv5qJumKoaSeLA%2BPP1VnHFIDz6xIHeIoUQsjomPMSnkmgnbWqb1xAmH%2BBCc4s8fGxqwV45ClyWkoJ44mKM70IFcOu&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D#page=2
+- Directorios empresariales relacionan la empresa con ropa laboral y suministro textil, pero todavía no hay evidencia suficiente de que pueda producir la cápsula premium BAYONA (STTU169/STSU177/6245CM), realizar bordado de marca de moda o integrar Shopify. Se registra como lead para cualificación, no como proveedor aprobado ni alternativa equivalente.
+- No se ha enviado correo ni realizado llamada: el bloqueo de Gmail impide considerar fiable la entrega. El contacto telefónico es público y queda pendiente de cualificación cuando se restablezca el canal.
+
+### Printful: estado de la consulta
+- El hilo completo confirma que la última respuesta de Printful es la de Geiv Barber del 22/12/2026: STSU177 negra talla M disponible en España, sin confirmar bordado ni facilitar precio desglosado.
+- El mensaje de BAYONA del 24/12 pidió confirmación del bordado plano izquierdo en STSU177, precio actual en EUR sin IVA y opción de retener pedidos Shopify antes del cargo de producción. No hay respuesta posterior en el hilo al 28/12.
+- La confirmación de bordado del 09/12 corresponde a STTU169 y STSU178 (sudadera sin capucha), no a STSU177 (hoodie). Se mantiene esta distinción.
+
+### GitHub / CI
+- Se verificó el commit documental 4fb09712a6eec02825e446cf0416370e8cf23b88 mediante fetch_commit; su diff contiene la auditoría del 27/12 en la rama de trabajo.
+- Para ese SHA, GitHub Actions devuelve una ejecución push #34, ID 52083840481, completed/success. No se devuelve ejecución pull_request para ese mismo SHA.
+- La revisión de Pull Request #12 no muestra reviews registradas. La consulta web pública de GitHub no permitió abrir la PR; no se afirma un estado actualizado de mergeabilidad en esta ejecución.
+- No se modificó código de tienda, checkout, precios, despliegue ni configuración de pagos. La actualización del 28/12 queda documentada en este archivo.
+
+### Decisión y siguientes pasos
+1. No enviar nuevos correos mientras siga vigente el aviso de almacenamiento; restablecer cuota y comprobar entrega con un mensaje de prueba controlado.
+2. Una vez restablecido Gmail, cualificar Publika por catálogo, modelos, personalización, MOQ, precios, IVA, muestras, plazo y envío a Gandía; no enviar una solicitud idéntica a los proveedores ya contactados.
+3. Esperar respuesta de Printful a la consulta del 24/12 sin reenviar.
+4. Mantener STTU169, STSU177 y Yupoong 6245CM como candidatos; no homologar STSU177 hasta confirmar bordado y coste completo.
+5. Mantener PR #12 en borrador y no fusionar/publicar hasta completar cotizaciones, validación física, CI del HEAD actual y revisión comercial/legal.
