@@ -104,3 +104,9 @@
 3. Esperar respuesta de Printful a la consulta del 24/12 sin reenviar.
 4. Mantener STTU169, STSU177 y Yupoong 6245CM como candidatos; no homologar STSU177 hasta confirmar bordado y coste completo.
 5. Mantener PR #12 en borrador y no fusionar/publicar hasta completar cotizaciones, validación física, CI del HEAD actual y revisión comercial/legal.
+
+
+### Nota de vigencia de presupuestos Muchacho Studio
+- El hilo P263812 confirma que el presupuesto fue enviado el 23/11/2026, con total mostrado de 797,61 € y dos PDF adjuntos (muestras y producción de 10 unidades). La propia respuesta indicó plazo de producción de 2–3 semanas y que el envío se suma aparte.
+- Las condiciones generales públicas de Muchacho Studio indican que los presupuestos tienen validez de 10 días desde su envío. Por tanto, P263812 está vencido a 28/12/2026; no se utiliza como oferta vigente ni como base de margen.
+- Fuente: https://muchachostudio.com/terminos-y-condiciones.html ; hilo Gmail P263812, 23/11/2026.
