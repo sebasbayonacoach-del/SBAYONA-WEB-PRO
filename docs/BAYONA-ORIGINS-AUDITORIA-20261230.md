@@ -26,3 +26,27 @@
 - No hay precios finales por SKU, IVA, transporte a Gandía ni coste total de muestra confirmado; no calcular PVP ni margen todavía.
 - Prioridad: recuperar recepción fiable de Gmail; después, gestionar la aclaración ya enviada a Printful y renovar cotización de Muchacho Studio.
 - Sin compras, pagos, contratos, pedidos, conexión de facturación, checkout real, fusión ni publicación.
+
+
+## Actualización operativa 31/12/2026
+
+### Gmail: comprobación conectada
+- La búsqueda Gmail y lectura de hilos funcionan en esta ejecución; por tanto, no se puede afirmar que la cuenta siga totalmente bloqueada. El aviso de cuota excedida del 25/12 continúa como antecedente, pero no se ha verificado el almacenamiento actual ni la recepción de un nuevo mensaje entrante de proveedores.
+- No se localizaron respuestas comerciales de proveedores posteriores a la última respuesta conocida. El mensaje más reciente de Printful sigue siendo el del 22/12/2026; el 24/12 se envió una aclaración sobre bordado específico STSU177, precio EUR y aprobación manual Shopify.
+- Se envió un único seguimiento a Muchacho Studio el 31/12/2026, respondiendo al hilo P263812 (mensaje Gmail 1a2081bae687b8b3; respuesta enviada 1a2cb4a0be97d2d5). Se pidió renovar la oferta vencida, separar muestra y lote de 10 unidades por referencia, confirmar disponibilidad, IVA, transporte, picaje/preparación y documentación. Se indicó expresamente que no autoriza pedido, pago ni reserva.
+
+### Presupuesto Muchacho Studio recuperado desde adjuntos
+- Presupuesto de muestras P263706, fecha 19/11/2026, vencimiento 19/12/2026: total 301,44 € IVA incluido (base 249,12 €, IVA 52,32 €). Incluye envío peninsular 8,18 € base; STTU169 M negro: 73,77 €; STSU177 M negro: 96,57 €; Atlantis Dad Hat-S negra: 70,60 €. En las prendas se incluyen bordado plano frontal 6,40 €, picaje 38 €, etiqueta interior 3,37 €, plegado/bolsa 1,10 € y preparación estándar 14,90 € por muestra; en gorra bordado 7 €, picaje 38 € y preparación 14,90 €.
+- Presupuesto producción P263812, fecha 23/11/2026, vencimiento 23/12/2026: total 797,61 € IVA incluido (base 659,18 €, IVA 138,43 €). Para 10 unidades por referencia: Creator STTU169 148 €; Cruiser STSU177 376 €; Dad Hat-S 127 €; envío peninsular 8,18 € base. Los importes de prenda incluyen bordado, etiqueta interior y embolsado según el detalle del PDF. El proveedor indica que, si el diseño de camiseta y sudadera es exactamente igual, puede reutilizarse el picaje y descontar 38 € + IVA.
+- Ambos presupuestos están vencidos; se registran solo como referencia histórica, no como oferta aceptable actual. El seguimiento del 31/12 solicita nueva cotización.
+
+### Estado GitHub comprobado el 31/12/2026
+- PR #12 sigue abierta, no fusionada y en borrador. La API devuelve ahora mergeable=true; esto corrige el estado anterior mergeable=false. No se ha fusionado.
+- HEAD actual de PR: 976f7ced1d5b6c04b1dd922d67c18fff6d7cb6dd.
+- Para ese SHA, GitHub Actions evento pull_request: run #40, ID 52715194411, completed/success. Para evento push no aparece ejecución asociada. No se interpreta la ausencia de push como fallo.
+- Repositorio conectado informa permisos pull y push habilitados.
+
+### Decisión
+- Mantener STTU169, STSU177 y gorra ajustable como shortlist. No comparar como equivalentes la Atlantis Dad Hat-S presupuestada por Muchacho y la Yupoong 6245CM de Printful sin confirmar equivalencia de modelo.
+- Muchacho ofrece un coste histórico de muestra conjunto de 301,44 € IVA incluido y un lote de 10 unidades por SKU de 797,61 € IVA incluido; ambos caducados. No calcular margen ni PVP hasta renovar y comprobar condiciones actuales.
+- Printful sigue sin precio final escrito de STSU177 ni confirmación explícita de bordado para esa referencia. No se ha hecho pedido, pago, reserva, conexión de facturación, checkout, fusión ni publicación.
