@@ -50,3 +50,32 @@
 - Mantener STTU169, STSU177 y gorra ajustable como shortlist. No comparar como equivalentes la Atlantis Dad Hat-S presupuestada por Muchacho y la Yupoong 6245CM de Printful sin confirmar equivalencia de modelo.
 - Muchacho ofrece un coste histórico de muestra conjunto de 301,44 € IVA incluido y un lote de 10 unidades por SKU de 797,61 € IVA incluido; ambos caducados. No calcular margen ni PVP hasta renovar y comprobar condiciones actuales.
 - Printful sigue sin precio final escrito de STSU177 ni confirmación explícita de bordado para esa referencia. No se ha hecho pedido, pago, reserva, conexión de facturación, checkout, fusión ni publicación.
+
+
+## Actualización operativa 01/01/2027
+
+### Gmail
+- Búsqueda conectada de mensajes entrantes posteriores al 31/12/2026 y de remitentes Printful, Muchacho Studio, 8Merch, Gor Factory, Protex, MLS y Bullfeet: cero hilos coincidentes.
+- Búsqueda general de mensajes recibidos posteriores al 31/12/2026: cero resultados. Esto no demuestra por sí solo que la cuota esté restablecida; no se ha consultado la consola de almacenamiento.
+- El seguimiento a Muchacho Studio del 31/12/2026 sigue siendo el último mensaje enviado en el hilo P263812. No se envía otro seguimiento el 01/01 (festivo y solo un día transcurrido). La aclaración a Printful del 24/12 continúa sin respuesta nueva.
+- No se han enviado mensajes adicionales.
+
+### Revisión pública realizada el 01/01/2027
+- Printful confirma en su página española de bordado: sin pedido mínimo; una ubicación estándar de bordado incluida en el precio del producto; digitalización única 5,75 € (texto 3,70 €), reutilizable para el mismo tipo de bordado; pedidos de 25+ unidades con digitalización gratuita; entrega media publicada de 5–8 días hábiles en España; muestras elegibles hasta 3 artículos, 20% de descuento y envío gratuito, con tienda conectada. Fuente: https://www.printful.com/es/bordados-personalizados
+- Guía de precios Printful: digitalización entre 2,50 € y 5,75 € según tipo/ubicación; una ubicación estándar incluida; transporte e impuestos aparte. Fuente: https://www.printful.com/es/guia-precios
+- Ayuda oficial Printful: Shopify importa pedidos y puede cobrar automáticamente el método de facturación configurado; los pagos manuales requieren seleccionar esa opción en los ajustes de importación. No se ha conectado facturación ni probado el flujo BAYONA. Fuente: https://help.printful.com/hc/es/articles/50262313219985--C%C3%B3mo-cobra-Printful-los-pedidos-de-Shopify
+- Muchacho Studio FAQ: bordado desde 10 unidades; tallas mezclables dentro del mismo modelo/color si decoración idéntica; producción habitual 2–3 semanas desde justificante de pago, envío aparte y sujeto a stock. Fuente: https://muchachostudio.com/faq.html
+- Muchacho Studio publica mínimo recomendado de 50 unidades para proyectos de colección de marca en su página profesional. Fuente: https://muchachostudio.com/profesionales.html
+- Protex confirma públicamente que permite solicitar muestras de sus equipaciones deportivas y publica contacto@protex.es y teléfonos 933 88 59 21 / 657 06 08 61. Es una alternativa para equipación deportiva, no evidencia suficiente de equivalencia con los básicos premium Origins. Fuente: https://protex.es/compra-ropa-deportiva-personalizada/ y https://protex.es/contacto/
+
+### GitHub / CI
+- Búsqueda de PR en el repositorio confirma PR #12 abierta, borrador y no fusionada, con última actualización 31/12/2026. La descripción conserva explícitamente los bloqueos de publicación, pagos, proveedor homologado y muestras.
+- La auditoría documental recuperada en la rama contiene HEAD 976f7ced1d5b6c04b1dd922d67c18fff6d7cb6dd. Para ese SHA se verificó evento pull_request: run #40, ID 52715194411, completed/success. No existe run push asociado; la ausencia de evento push no equivale a fallo.
+- No se ha modificado código de tienda, fusionado PR ni publicado.
+
+### Decisión y próximos pasos
+- Mantener shortlist: STTU169 Creator 2.0, STSU177 Cruiser 2.0 y gorra ajustable. No equiparar la Atlantis Dad Hat-S cotizada por Muchacho con Yupoong 6245CM sin confirmar modelo.
+- Seguir esperando respuesta de Muchacho Studio al seguimiento del 31/12; no enviar otro seguimiento hasta que proceda según días hábiles.
+- Printful: pendiente confirmar bordado y coste específico de STSU177 negra talla M, precio final EUR, impuestos y transporte a Gandía.
+- No hay precio actual válido ni margen calculable. Los presupuestos P263706 y P263812 siguen siendo históricos y caducados.
+- Sin compras, pagos, pedidos, contratos, conexión de facturación, checkout real, fusión ni publicación.
