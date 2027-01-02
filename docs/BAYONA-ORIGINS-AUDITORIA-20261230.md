@@ -79,3 +79,30 @@
 - Printful: pendiente confirmar bordado y coste específico de STSU177 negra talla M, precio final EUR, impuestos y transporte a Gandía.
 - No hay precio actual válido ni margen calculable. Los presupuestos P263706 y P263812 siguen siendo históricos y caducados.
 - Sin compras, pagos, pedidos, contratos, conexión de facturación, checkout real, fusión ni publicación.
+
+
+## Actualización operativa 02/01/2027
+
+### Gmail
+- Búsqueda conectada posterior al 31/12/2026 de remitentes Printful, Muchacho Studio, 8Merch, Gor Factory, Protex, MLS y Bullfeet: sin hilos entrantes coincidentes.
+- Se recuperó el hilo P263812: contiene el presupuesto original de Muchacho Studio del 23/11/2026 y el seguimiento enviado por BAYONA el 31/12/2026. El hilo tiene dos mensajes; no contiene respuesta del proveedor al seguimiento.
+- El seguimiento del 31/12 pide renovación de precios, desglose de muestra y lote, confirmación de bordado, etiqueta, embolsado, picaje, IVA, transporte, tallas, plazos y documentación. Expresamente no autoriza pedido, pago ni reserva. No enviar un segundo seguimiento todavía.
+- Gmail search y get_thread han respondido correctamente en esta ejecución. No se ha comprobado el uso actual de almacenamiento Google ni se puede inferir que el aviso de cuota excedida esté resuelto.
+
+### Fuentes públicas consultadas el 02/01/2027
+- Printful España: bordado sin MOQ; precio del producto incluye una ubicación estándar; digitalización estándar 5,75 € (texto Design Maker 3,70 €); envío e impuestos aparte; entrega media indicada 5–8 días hábiles; muestras elegibles de hasta 3 artículos, 20% de descuento y envío gratuito con tienda conectada. Fuente: https://www.printful.com/es/bordados-personalizados
+- Guía de precios Printful: digitalización 2,50–5,75 € según tipo/ubicación; una ubicación estándar incluida; transporte e impuestos aparte. Fuente: https://www.printful.com/es/guia-precios
+- Muchacho Studio FAQ: bordado desde 10 unidades; tallas mezclables dentro del mismo modelo/color si decoración idéntica; producción habitual 2–3 semanas desde justificante de pago, envío aparte y sujeto a stock; devoluciones de prendas personalizadas restringidas salvo error imputable al taller. Fuente: https://muchachostudio.com/faq.html
+- No se ha obtenido nueva cotización ni se han convertido tarifas públicas en precios finales de STTU169, STSU177 o gorra.
+
+### GitHub / CI
+- PR #12 consultada directamente: abierta, borrador, no fusionada; GitHub devuelve mergeable=true. Esto corrige el anterior estado mergeable=false. URL: https://github.com/sebasbayonacoach-del/SBAYONA-WEB-PRO/pull/12
+- HEAD de PR confirmado: 62ad97bf86a3c38fa085e5493270a843f82e24aa.
+- Para ese SHA, evento pull_request: GitHub Actions run #42, ID 53115318972, completed/success. No hay run asociado al evento push para ese SHA; no se interpreta como fallo.
+- Se mantiene la PR deliberadamente en borrador. No fusionar ni desplegar sin revisión comercial, fiscal, física y de checkout.
+
+### Próximos pasos
+- Esperar respuesta a Muchacho Studio; respetar plazo mínimo de 5 días hábiles antes de valorar un segundo seguimiento.
+- Mantener pendiente la respuesta de Printful sobre bordado específico STSU177 y coste final con envío a Gandía.
+- Confirmar precio, IVA, MOQ, tallas, muestra, devoluciones y documentación antes de calcular margen.
+- Sin compras, pagos, contratos, pedidos, conexión de facturación, checkout real, fusión ni publicación.
